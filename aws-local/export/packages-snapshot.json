@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-11-29T22:00:00.000Z",
+  "note": "Snapshot de ejemplo de los paquetes gestionados por LogiTrack Express, generado para demostrar la subida a un bucket S3 emulado en local con LocalStack.",
+  "packages": [
+    { "id": "a1b2c3d4-0001", "trackingCode": "LTK-1042-ES", "destinationHub": "Madrid - Hub Norte", "weightKg": 4.2, "priority": "CRITICAL", "status": "IN_TRANSIT" },
+    { "id": "a1b2c3d4-0002", "trackingCode": "LTK-1043-ES", "destinationHub": "Barcelona - Hub Litoral", "weightKg": 12.8, "priority": "STANDARD", "status": "IN_TRANSIT" },
+    { "id": "a1b2c3d4-0003", "trackingCode": "LTK-1044-ES", "destinationHub": "Valencia - Hub Este", "weightKg": 1.1, "priority": "LOW", "status": "IN_TRANSIT" },
+    { "id": "a1b2c3d4-0004", "trackingCode": "LTK-1045-ES", "destinationHub": "Sevilla - Hub Sur", "weightKg": 7.4, "priority": "CRITICAL", "status": "INSPECTED" },
+    { "id": "a1b2c3d4-0005", "trackingCode": "LTK-1046-ES", "destinationHub": "Bilbao - Hub Norte", "weightKg": 20.3, "priority": "STANDARD", "status": "REJECTED" }
+  ]
+}

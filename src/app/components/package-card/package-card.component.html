@@ -1,0 +1,36 @@
+<ion-item
+  class="package-item"
+  [class.package-item--critical]="package.priority === 'CRITICAL'"
+  lines="full"
+>
+  <ion-label>
+    <h2>{{ package.trackingCode }}</h2>
+    <p>{{ package.destinationHub }} · {{ package.weightKg }} kg</p>
+
+    <ion-badge [color]="package.priority === 'CRITICAL' ? 'danger' : package.priority === 'STANDARD' ? 'primary' : 'medium'">
+      {{ package.priority }}
+    </ion-badge>
+    <ion-note class="status-note">{{ package.status }}</ion-note>
+  </ion-label>
+
+  <div class="actions" slot="end">
+    <!-- CORREGIDO (Tarea 4, WCAG 4.1.2 Nombre, función, valor): los botones
+         solo con icono no tenían nombre accesible para lectores de pantalla. -->
+    <ion-button
+      fill="clear"
+      color="success"
+      [attr.aria-label]="'Marcar ' + package.trackingCode + ' como inspeccionado'"
+      (click)="markInspected()"
+    >
+      <ion-icon slot="icon-only" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+    <ion-button
+      fill="clear"
+      color="danger"
+      [attr.aria-label]="'Rechazar ' + package.trackingCode"
+      (click)="markRejected()"
+    >
+      <ion-icon slot="icon-only" name="close-circle-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+  </div>
+</ion-item>

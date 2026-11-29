@@ -1,0 +1,31 @@
+/* Core CSS requerido para que Ionic Framework funcione correctamente */
+@import '@ionic/angular/css/core.css';
+
+/*
+ * Paleta oscura oficial de Ionic, forzada siempre ("always"), no solo por
+ * prefers-color-scheme: el requisito es un entorno industrial de baja
+ * luminosidad permanente, no un modo oscuro opcional del sistema operativo.
+ * Define correctamente --ion-text-color, --ion-color-step-* y el color de
+ * fondo de forma coordinada (en vez de fijar --ion-background-color a mano,
+ * que fue la causa real del fallo de contraste 1.4.3 detectado en la Tarea 4).
+ */
+@import '@ionic/angular/css/palettes/dark.always.css';
+
+/* Paquetes CSS básicos para cada componente de Ionic */
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+/* Paquetes CSS opcionales de Ionic */
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}

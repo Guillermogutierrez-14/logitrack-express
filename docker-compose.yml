@@ -1,0 +1,45 @@
+services:
+  # Aplicación LogiTrack Express servida con nginx (imagen de producción)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logitrack-app
+    ports:
+      - "8080:80"
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - logitrack-net
+
+  # Emulador local de servicios AWS (LocalStack). Permite probar la
+  # integración con S3 sin crear infraestructura real ni coste alguno,
+  # como paso previo al despliegue en producción.
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: logitrack-aws-emulator
+    ports:
+      - "4566:4566" # Edge port: todos los servicios AWS emulados
+    environment:
+      - SERVICES=s3
+      - DEBUG=0
+      - PERSISTENCE=0
+    volumes:
+      - "./aws-local/init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh"
+      - "./aws-local/export:/export"
+      - "localstack-data:/var/lib/localstack"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - logitrack-net
+
+networks:
+  logitrack-net:
+    driver: bridge
+
+volumes:
+  localstack-data:
