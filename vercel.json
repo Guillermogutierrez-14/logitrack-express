@@ -1,6 +1,6 @@
 {
   "buildCommand": "npm run build -- --configuration production",
-  "outputDirectory": "www",
+  "outputDirectory": "www/browser",
   "framework": null,
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
